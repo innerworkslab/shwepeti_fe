@@ -44,6 +44,19 @@ export interface PosBookingDetail {
   grand_total_amount?: string | number
   total_amount: string
   paid_amount: string
+  balance_adjustment_amount?: string | number
+  room_changes?: {
+    id: number
+    from_room_id: number
+    to_room_id: number
+    changed_at: string
+    changed_by: number
+    from_room_rate: string
+    to_room_rate: string
+    subtotal_before: string
+    subtotal_after: string
+    reason: string
+  }[]
   balance_amount: string
   payments: BookingPayment[]
   note: string | null

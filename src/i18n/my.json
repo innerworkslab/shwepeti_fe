@@ -1256,5 +1256,12 @@
   "save draft": "မူကြမ်း သိမ်းရန်",
   "confirmed at": "အတည်ပြုသည့်အချိန်",
   "cancelled at": "ပယ်ဖျက်သည့်အချိန်",
-  "duplicate opening balance line.": "အဖွင့်လက်ကျန် စာရင်းကြောင်း ထပ်နေသည်။"
+  "duplicate opening balance line.": "အဖွင့်လက်ကျန် စာရင်းကြောင်း ထပ်နေသည်။",
+  "change booking balance": "ဘွတ်ကင် လက်ကျန်ငွေ ပြောင်းရန်",
+  "change room": "အခန်း ပြောင်းရန်",
+  "balance amount": "လက်ကျန်ငွေ",
+  "current room": "လက်ရှိအခန်း",
+  "new room": "အခန်းအသစ်",
+  "reason": "အကြောင်းပြချက်",
+  "no available rooms.": "ရနိုင်သောအခန်း မရှိပါ။"
 }

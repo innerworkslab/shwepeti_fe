@@ -10,6 +10,15 @@ export function mutationPermission(url: string, data: unknown): PermissionRequir
   if (!resource || ['login', 'logout'].includes(resource)) return null
   if (/^\/api\/v1\/admin\/opening-balances\/(cashbooks|items)(\/status)?$/.test(url.split('?')[0]!))
     return null
+  // These two POS adjustments currently have no separate permission requirement.
+  const body = data as Record<string, unknown> | undefined
+  const keys = body && typeof body === 'object' ? Object.keys(body).sort().join(',') : ''
+  if (
+    (url === '/bookings' || url === '/api/v1/pos/bookings') &&
+    body?.id &&
+    (keys === 'balance_amount,id' || keys === 'id,reason,room_id')
+  )
+    return null
   const group = resource.replaceAll('-', '_')
   const operation = action ?? idOrAction
   if (operation === 'close') return 'cashbooks.close'

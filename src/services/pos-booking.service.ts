@@ -20,6 +20,20 @@ async function bookingAction(id: number, action: string, payload: unknown, signa
   if (data?.success !== true) throw new Error(data?.message || 'Booking action failed.')
 }
 export const posBookingService = {
+  async update(
+    payload:
+      { id: number; balance_amount: string } | { id: number; room_id: number; reason: string },
+  ): Promise<PosBookingDetail> {
+    const { data } = await posApiClient.post<{
+      success: boolean
+      message?: string
+      data: PosBookingDetail
+    }>('/bookings', payload)
+    if (!data?.success) throw new Error(data?.message || 'Could not save booking.')
+    if (data.data?.id !== payload.id)
+      throw new Error('The API returned a different booking. Please retry.')
+    return data.data
+  },
   checkIn: (id: number, signal?: AbortSignal) => bookingAction(id, 'check-in', undefined, signal),
   checkout: (id: number, payload: CheckoutPaymentInput, signal?: AbortSignal) =>
     bookingAction(id, 'checkout', payload, signal),

@@ -6,6 +6,12 @@ const { can } = usePermissions()
 import { statusLabel, statusStyle } from '@/constants/hotel-status'
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import BookingActions from './BookingActions.vue'
+import BookingUpdateModal from './BookingUpdateModal.vue'
+const changingRoom = ref(false)
+async function roomChanged() {
+  changingRoom.value = false
+  await bookingSaved()
+}
 import ServiceOrderPanel from './ServiceOrderPanel.vue'
 import FoodOrderPanel from './FoodOrderPanel.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
@@ -87,6 +93,7 @@ async function load(preserve = false) {
 watch(
   () => [props.roomId, props.selectedBookingId],
   () => {
+    changingRoom.value = false
     serviceTab.value = 'food'
     visited.value = { food: true, amenity: false, laundry: false }
     void load()
@@ -204,6 +211,23 @@ function backdrop(event: MouseEvent) {
             <p>{{ t('No active booking') }}</p>
           </div>
         </section>
+        <button
+          v-if="bookingId"
+          type="button"
+          :disabled="busy || refreshing"
+          @click="changingRoom = true"
+        >
+          <AppIcon name="transfer" :size="18" />{{ t('Change room') }}
+        </button>
+        <BookingUpdateModal
+          v-if="changingRoom && bookingId"
+          :key="bookingId"
+          :booking-id="bookingId"
+          mode="room"
+          @close="changingRoom = false"
+          @busy="busy = $event"
+          @saved="roomChanged"
+        />
         <BookingActions
           v-if="bookingId && can('bookings.view')"
           :key="`booking-${room.id}-${bookingId}`"

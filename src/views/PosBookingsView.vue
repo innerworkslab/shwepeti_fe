@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import BookingUpdateModal from '@/components/pos/BookingUpdateModal.vue'
+import AppIcon from '@/components/common/AppIcon.vue'
+const editingBalanceId = ref<number | null>(null)
+function balanceSaved() {
+  editingBalanceId.value = null
+  void refresh()
+}
 import { t } from '@/i18n'
 import { usePermissions } from '@/composables/usePermissions'
 const { can } = usePermissions()
@@ -21,6 +29,7 @@ const columns: DataTableColumn<PosBookingDetail>[] = [
   { key: 'total_amount', label: 'Total', field: 'total_amount' },
   { key: 'paid_amount', label: 'Paid', field: 'paid_amount' },
   { key: 'balance_amount', label: 'Balance', field: 'balance_amount' },
+  { key: 'actions', label: 'Actions', align: 'right' },
 ]
 // The POS endpoint returns the complete collection with meta: []; paginate and search locally.
 const {
@@ -86,7 +95,24 @@ const {
           t(statusLabel(row.status))
         }}</span></template
       >
+      <template #cell-actions="{ row }"
+        ><button
+          type="button"
+          :title="t('Change booking balance')"
+          :aria-label="t('Change booking balance')"
+          @click="editingBalanceId = row.id"
+        >
+          <AppIcon name="pencil" :size="18" /></button
+      ></template>
     </DataTable>
+    <BookingUpdateModal
+      v-if="editingBalanceId"
+      :key="editingBalanceId"
+      :booking-id="editingBalanceId"
+      mode="balance"
+      @close="editingBalanceId = null"
+      @saved="balanceSaved"
+    />
   </main>
 </template>
 <style scoped>
